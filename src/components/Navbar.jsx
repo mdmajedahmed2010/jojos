@@ -96,11 +96,11 @@ export default function Navbar({ lang, setLang, openSearch, openAuthModal, user 
                     {isActive && (
                       <motion.div
                         layoutId="activeNavPillDesktop"
-                        className="absolute inset-0 bg-gradient-to-r from-amber-500 to-amber-600 rounded-full shadow-sm"
+                        className="absolute inset-0 bg-gradient-to-r from-amber-600 via-amber-700 to-amber-800 rounded-full shadow-sm"
                         transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                       />
                     )}
-                    <span className={`relative z-10 ${isActive ? 'text-white font-extrabold' : 'text-slate-700 hover:text-amber-900'}`}>
+                    <span className={`relative z-10 ${isActive ? 'text-white font-extrabold' : 'text-slate-800 hover:text-amber-900'}`}>
                       {link.label[lang]}
                     </span>
                   </>
@@ -123,11 +123,11 @@ export default function Navbar({ lang, setLang, openSearch, openAuthModal, user 
                     {isActive && (
                       <motion.div
                         layoutId="activeNavPillLaptop"
-                        className="absolute inset-0 bg-amber-500 rounded-full"
+                        className="absolute inset-0 bg-gradient-to-r from-amber-600 to-amber-800 rounded-full"
                         transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                       />
                     )}
-                    <span className={`relative z-10 ${isActive ? 'text-white font-extrabold' : 'text-slate-700 hover:text-amber-900'}`}>
+                    <span className={`relative z-10 ${isActive ? 'text-white font-extrabold' : 'text-slate-800 hover:text-amber-900'}`}>
                       {link.label[lang]}
                     </span>
                   </>

@@ -12,18 +12,18 @@ export default function FaqSection({ lang }) {
   };
 
   return (
-    <section id="faq" className="py-24 relative z-10 bg-[#F5F3ED]">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="faq" className="py-12 sm:py-24 relative z-10 bg-[#F5F3ED]">
+      <div className="max-w-4xl mx-auto px-3 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <FadeIn direction="up">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-amber-500/40 text-amber-900 text-xs font-bold uppercase tracking-widest mb-4 bg-white shadow-sm">
+          <div className="text-center mb-8 sm:mb-14">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:py-1.5 rounded-full glass-panel border border-amber-500/40 text-amber-900 text-[10px] sm:text-xs font-bold uppercase tracking-widest mb-3 bg-white shadow-sm">
               <HelpCircle className="w-3.5 h-3.5 text-amber-600" />
               <span>{lang === 'en' ? 'Frequently Asked Questions' : 'সাধারণ জিজ্ঞাসাসমূহ'}</span>
             </div>
 
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
+            <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-2 sm:mb-4">
               {lang === 'en' ? (
                 <>Got <span className="gold-gradient-text italic">Questions?</span> We Have Answers</>
               ) : (
@@ -39,22 +39,22 @@ export default function FaqSection({ lang }) {
           </div>
         </FadeIn>
 
-        {/* FAQ Accordion List */}
-        <StaggerContainer className="space-y-4">
+        {/* FAQ Accordion List with Compact Mobile Spacing */}
+        <StaggerContainer className="space-y-2.5 sm:space-y-3.5">
           {FAQS.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
               <StaggerItem key={index}>
                 <div
-                  className="glass-panel rounded-2xl border border-amber-500/20 bg-white overflow-hidden shadow-sm"
+                  className="glass-panel rounded-xl sm:rounded-2xl border border-amber-500/20 bg-white overflow-hidden shadow-sm hover:border-amber-500/40 transition-colors"
                 >
                   <button
                     onClick={() => toggleFaq(index)}
-                    className="w-full p-6 text-left flex items-center justify-between gap-4 font-serif text-base sm:text-lg font-bold text-slate-900 hover:text-amber-800 transition-colors"
+                    className="w-full p-3.5 sm:p-5 text-left flex items-center justify-between gap-3 text-xs sm:text-base font-bold text-slate-900 hover:text-amber-800 transition-colors leading-snug sm:leading-normal"
                   >
                     <span>{faq.question[lang]}</span>
-                    <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.25 }}>
-                      <ChevronDown className="w-5 h-5 text-amber-700 shrink-0" />
+                    <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.25 }} className="shrink-0">
+                      <ChevronDown className="w-4 sm:w-5 h-4 sm:h-5 text-amber-700" />
                     </motion.div>
                   </button>
 
@@ -67,7 +67,7 @@ export default function FaqSection({ lang }) {
                         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="px-6 pb-6 text-slate-700 text-xs sm:text-sm font-normal leading-relaxed border-t border-slate-100 pt-4">
+                        <div className="px-3.5 sm:px-5 pb-4 text-slate-700 text-[11px] sm:text-sm font-normal leading-relaxed border-t border-slate-100 pt-3">
                           {faq.answer[lang]}
                         </div>
                       </motion.div>

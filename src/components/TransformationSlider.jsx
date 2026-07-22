@@ -86,16 +86,16 @@ export default function TransformationSlider({ lang }) {
             <button
               key={t.id}
               onClick={() => { setActiveTab(idx); setSliderPos(50); }}
-              className="relative px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors"
+              className="relative px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all border border-amber-500/25 bg-white shadow-sm"
             >
               {activeTab === idx && (
                 <motion.div
                   layoutId="activeTransformTab"
-                  className="absolute inset-0 gold-gradient-btn rounded-full shadow-lg"
+                  className="absolute inset-0 bg-gradient-to-r from-amber-600 via-amber-700 to-amber-800 rounded-full shadow-md shadow-amber-900/20"
                   transition={{ type: 'spring', stiffness: 350, damping: 28 }}
                 />
               )}
-              <span className={`relative z-10 ${activeTab === idx ? 'text-white font-extrabold' : 'text-slate-700 hover:text-amber-900'}`}>
+              <span className={`relative z-10 ${activeTab === idx ? 'text-white font-extrabold drop-shadow-sm' : 'text-slate-800 hover:text-amber-900'}`}>
                 {t.category}
               </span>
             </button>

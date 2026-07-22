@@ -61,16 +61,16 @@ export default function ServicesSection({ lang, openBookingWithService, limit = 
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className="relative px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap shrink-0 transition-colors"
+              className="relative px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap shrink-0 transition-all border border-amber-500/25 bg-white shadow-sm"
             >
               {activeCategory === cat.id && (
                 <motion.div
                   layoutId="activeCategoryBg"
-                  className="absolute inset-0 gold-gradient-btn rounded-full shadow-lg"
+                  className="absolute inset-0 bg-gradient-to-r from-amber-600 via-amber-700 to-amber-800 rounded-full shadow-md shadow-amber-900/20"
                   transition={{ type: 'spring', stiffness: 350, damping: 28 }}
                 />
               )}
-              <span className={`relative z-10 ${activeCategory === cat.id ? 'text-white font-extrabold' : 'text-slate-700 hover:text-amber-900'}`}>
+              <span className={`relative z-10 ${activeCategory === cat.id ? 'text-white font-extrabold drop-shadow-sm' : 'text-slate-800 hover:text-amber-900'}`}>
                 {cat.label[lang]}
               </span>
             </button>
